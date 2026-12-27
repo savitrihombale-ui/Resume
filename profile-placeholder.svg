@@ -1,0 +1,14 @@
+<!-- Clean SVG placeholder for the student's profile photo -->
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-labelledby="placeholder-title">
+  <title id="placeholder-title">Profile Photo Placeholder</title>
+  <!-- Soft teal background -->
+  <rect width="320" height="320" rx="16" fill="#F0FDFA" stroke="#0F766E" stroke-width="4" stroke-dasharray="10 6" />
+  <!-- Head silhouette -->
+  <circle cx="160" cy="118" r="46" fill="#99F6E4" stroke="#0F766E" stroke-width="3" />
+  <!-- Shoulders silhouette -->
+  <path d="M84 252 C84 202, 236 202, 236 252" fill="#99F6E4" stroke="#0F766E" stroke-width="3" stroke-linecap="round" />
+  <!-- Label text -->
+  <text x="160" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#0F766E">
+    [Photo Placeholder]
+  </text>
+</svg>

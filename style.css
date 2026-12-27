@@ -1,0 +1,560 @@
+/* ==========================================================================
+   Shared Stylesheet - BCSL504 Web Technology Lab (Assignment 1)
+   Author: Savitri Mallappa Hombale
+   Accent Color: #0F766E (Teal)
+   ========================================================================== */
+
+/* 1. CSS Variables (easy way to reuse colors and fonts everywhere) */
+:root {
+  --primary-color: #0F766E;      /* Main teal accent */
+  --primary-dark: #0D5C56;       /* Darker teal for hover state */
+  --primary-light: #CCFBF1;      /* Soft teal highlight background */
+  --primary-tint: #F0FDFA;       /* Very light teal surface */
+  --bg-color: #F8FAFC;           /* Page background */
+  --surface-color: #FFFFFF;      /* Card and container background */
+  --text-main: #1E293B;          /* Main dark text */
+  --text-muted: #475569;         /* Secondary text */
+  --border-color: #E2E8F0;       /* Subtle card and table borders */
+  --error-color: #DC2626;        /* Red color for form errors */
+  --error-bg: #FEF2F2;           /* Soft red background for error box */
+  --success-bg: #ECFDF5;         /* Soft green/teal background for success */
+  --font-main: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+/* 2. Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  /* Flexbox column keeps the footer at the bottom on short pages */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Reusable centered page container */
+.container {
+  width: 90%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* 3. Header and Navigation Bar */
+.site-header {
+  background-color: var(--surface-color);
+  border-bottom: 2px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: 0.2px;
+}
+
+.brand:hover {
+  text-decoration: none;
+  color: var(--primary-dark);
+}
+
+/* Hamburger button (hidden on desktop, shown on mobile) */
+.menu-toggle {
+  display: none;
+  background-color: var(--primary-tint);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background-color: var(--primary-light);
+}
+
+/* Navigation links list using Flexbox */
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--primary-tint);
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* Highlight for the currently open page */
+.nav-link.active {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+}
+
+/* 4. Main Content Area */
+.main-content {
+  flex: 1;
+  padding: 36px 0 48px;
+}
+
+.page-title {
+  font-size: 1.9rem;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* Reusable white card box */
+.card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+/* 5. Buttons */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid var(--primary-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  text-decoration: none;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary-color);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-tint);
+  text-decoration: none;
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-width: 1px;
+}
+
+/* 6. Home Page (Hero + Summary Cards) */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+
+.hero-text {
+  flex: 1 1 380px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: var(--primary-tint);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: 2.1rem;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.hero-role {
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hero-photo {
+  flex: 0 0 250px;
+  text-align: center;
+}
+
+.hero-photo img {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid var(--primary-color);
+  border-radius: 14px;
+  margin: 0 auto 8px;
+}
+
+.photo-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Flexbox grid for 2 or 3 column cards */
+.flex-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.flex-card {
+  flex: 1 1 280px;
+}
+
+.flex-card h2,
+.flex-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+/* 7. Tables (Bio-data and Resume Education) */
+.table-wrapper {
+  overflow-x: auto; /* Allows horizontal scrolling on very small phones */
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.info-table th,
+.info-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.info-table th {
+  background-color: var(--primary-tint);
+  color: var(--primary-dark);
+  font-weight: 600;
+  width: 34%;
+}
+
+.info-table thead th {
+  width: auto;
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+}
+
+.info-table tr:last-child th,
+.info-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 8. Resume Page Sections */
+.resume-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.resume-section {
+  margin-bottom: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.section-header h2 {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+}
+
+.clean-list {
+  padding-left: 20px;
+}
+
+.clean-list li {
+  margin-bottom: 6px;
+}
+
+/* 9. Skills and Projects Cards */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin-top: 10px;
+}
+
+.tag {
+  background-color: var(--primary-tint);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-light);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4px solid var(--primary-color);
+}
+
+.project-desc {
+  color: var(--text-muted);
+  margin: 10px 0 14px;
+}
+
+.project-tools {
+  font-size: 0.9rem;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/* 10. Contact Form */
+.contact-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.contact-info {
+  flex: 1 1 260px;
+}
+
+.contact-form-card {
+  flex: 2 1 380px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #FFFFFF;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.form-control.input-error {
+  border-color: var(--error-color);
+}
+
+.error-msg {
+  display: block;
+  color: var(--error-color);
+  font-size: 0.85rem;
+  margin-top: 4px;
+  min-height: 1.1em;
+}
+
+.form-status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+  display: none;
+}
+
+.form-status.status-error {
+  display: block;
+  background-color: var(--error-bg);
+  color: var(--error-color);
+  border: 1px solid #FECACA;
+}
+
+.form-status.status-success {
+  display: block;
+  background-color: var(--success-bg);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-light);
+}
+
+/* 11. Footer */
+.site-footer {
+  background-color: var(--surface-color);
+  border-top: 1px solid var(--border-color);
+  padding: 18px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* 12. Responsive Design (Mobile & Tablet <= 768px) */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .main-nav {
+    display: none; /* Toggled open by jQuery on mobile */
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-link {
+    display: block;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+  }
+
+  .btn-group {
+    justify-content: center;
+  }
+
+  .info-table th {
+    width: 42%;
+  }
+}
+
+/* 13. Print Styles (Clean printout when clicking Print Resume) */
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print,
+  .toggle-btn {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF;
+  }
+
+  .main-content {
+    padding: 0;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #CBD5E1;
+    page-break-inside: avoid;
+  }
+
+  /* Ensure collapsed resume sections still print */
+  .section-content {
+    display: block !important;
+  }
+}
